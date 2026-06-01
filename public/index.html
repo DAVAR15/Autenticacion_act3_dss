@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Autenticacion y autorizacion con NodeJs y JWT</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">JWT</span>
+          <div>
+            <h1>Autenticacion</h1>
+            <p>NodeJs + JWT</p>
+          </div>
+        </div>
+
+        <form id="loginForm" class="login-form">
+          <label>
+            Email
+            <input id="email" type="email" value="admin@act3dss.com" autocomplete="username" />
+          </label>
+          <label>
+            Password
+            <input id="password" type="password" value="123456" autocomplete="current-password" />
+          </label>
+          <button type="submit">Iniciar sesion</button>
+        </form>
+
+        <div class="session-panel">
+          <span id="sessionState" class="status-pill status-off">Sin sesion</span>
+          <p id="sessionUser">No autenticado</p>
+          <button id="logoutButton" class="ghost-button" type="button">Cerrar sesion</button>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <h2 id="moduleTitle">Inventarios</h2>
+            <p id="moduleSubtitle">Gestion de recursos protegidos por JWT</p>
+          </div>
+          <button id="refreshButton" type="button">Actualizar</button>
+        </header>
+
+        <nav class="module-tabs" aria-label="Modulos">
+          <button class="active" data-module="inventarios" type="button">Inventarios</button>
+          <button data-module="usuarios" type="button">Usuarios</button>
+          <button data-module="funcionarios" type="button">Funcionarios</button>
+          <button data-module="estados" type="button">Estados</button>
+          <button data-module="marcas" type="button">Marcas</button>
+          <button data-module="tipos" type="button">Tipos</button>
+        </nav>
+
+        <section class="content-grid">
+          <div class="table-panel">
+            <div class="panel-header">
+              <h3>Registros</h3>
+              <span id="recordCount">0 items</span>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead id="tableHead"></thead>
+                <tbody id="tableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside class="form-panel">
+            <div class="panel-header">
+              <h3 id="formTitle">Crear registro</h3>
+              <button id="clearFormButton" class="ghost-button" type="button">Limpiar</button>
+            </div>
+            <form id="entityForm" class="entity-form"></form>
+            <pre id="resultBox" class="result-box">Listo para probar la API.</pre>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
